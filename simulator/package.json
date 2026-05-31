@@ -1,0 +1,13 @@
+{
+    "name": "mqtt-broker-simulator",
+    "version": "1.0.0",
+    "description": "MQTT Broker + Sensor Simulator",
+    "main": "app.js",
+    "scripts": {
+        "start": "node app.js"
+    },
+    "dependencies": {
+        "aedes": "^0.46.3",
+        "mqtt": "^5.0.0"
+    }
+}

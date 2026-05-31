@@ -1,0 +1,203 @@
+[
+    {
+        "id": "27b44228f9f678c7",
+        "type": "tab",
+        "label": "Fluxo 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "cc42a99d58b9c394",
+        "type": "mqtt in",
+        "z": "27b44228f9f678c7",
+        "name": "",
+        "topic": "bancoiot/sensor",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "4f8d23c790b219f3",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 180,
+        "y": 120,
+        "wires": [
+            [
+                "484cd0dcbcf35a0e"
+            ]
+        ]
+    },
+    {
+        "id": "484cd0dcbcf35a0e",
+        "type": "json",
+        "z": "27b44228f9f678c7",
+        "name": "JSON",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 350,
+        "y": 120,
+        "wires": [
+            [
+                "de4bfcfb79623196",
+                "cb7b06a2b6508c72"
+            ]
+        ]
+    },
+    {
+        "id": "de4bfcfb79623196",
+        "type": "debug",
+        "z": "27b44228f9f678c7",
+        "name": "debug 1",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 240,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "cb7b06a2b6508c72",
+        "type": "function",
+        "z": "27b44228f9f678c7",
+        "name": "function 1",
+        "func": "// Recebe os dados do sensor\nlet dados = msg.payload;\n\n// Se vier como string, converte para JSON\nif (typeof dados === \"string\") {\n    try {\n        dados = JSON.parse(dados);\n    } catch (e) {\n        node.error(\"Payload inválido: \" + e.message);\n        return null;\n    }\n}\n\n// Adiciona data/hora de recebimento pelo Node-RED\ndados.recebido_em = new Date();\n\n// Documento a ser inserido\nmsg.payload = dados;\n\n// Operação para o node MongoDB\nmsg.operation = \"insertOne\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 280,
+        "wires": [
+            [
+                "c996a4e3786e972b",
+                "e64f748081450c16"
+            ]
+        ]
+    },
+    {
+        "id": "e64f748081450c16",
+        "type": "mongodb4",
+        "z": "27b44228f9f678c7",
+        "clientNode": "e82f8c4a947930f0",
+        "mode": "collection",
+        "collection": "telemetria_bruta",
+        "operation": "insertOne",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "mongodb",
+        "x": 680,
+        "y": 480,
+        "wires": [
+            [
+                "1caa59797e5ae468"
+            ]
+        ]
+    },
+    {
+        "id": "c996a4e3786e972b",
+        "type": "debug",
+        "z": "27b44228f9f678c7",
+        "name": "debug 2",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 460,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "1caa59797e5ae468",
+        "type": "debug",
+        "z": "27b44228f9f678c7",
+        "name": "debug 3",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 880,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "4f8d23c790b219f3",
+        "type": "mqtt-broker",
+        "name": "bancoiot/sensor",
+        "broker": "simulator",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "e82f8c4a947930f0",
+        "type": "mongodb4-client",
+        "name": "mongodb",
+        "protocol": "mongodb",
+        "hostname": "mongo",
+        "port": "27017",
+        "dbName": "iot_plataforma",
+        "appName": "",
+        "authSource": "",
+        "authMechanism": "DEFAULT",
+        "tls": false,
+        "tlsCAFile": "",
+        "tlsCertificateKeyFile": "",
+        "tlsInsecure": false,
+        "connectTimeoutMS": "30000",
+        "socketTimeoutMS": "0",
+        "minPoolSize": "0",
+        "maxPoolSize": "100",
+        "maxIdleTimeMS": "0",
+        "uri": "",
+        "advanced": "{}",
+        "uriTabActive": "tab-uri-simple"
+    },
+    {
+        "id": "dfb0d25133d2fe06",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-mongodb4": "3.4.0"
+        }
+    }
+]

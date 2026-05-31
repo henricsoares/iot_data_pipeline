@@ -1,0 +1,17 @@
+# Local runtime state
+node_red_data/
+nodered_data/
+mongo_data/
+mosquitto/
+
+# Node.js
+node_modules/
+package-lock.json
+!simulator/package-lock.json
+npm-debug.log
+
+# OS files
+.DS_Store
+
+# Docker
+*.log
